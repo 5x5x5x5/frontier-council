@@ -1,0 +1,11 @@
+{
+  "requester": "library team",
+  "request": "Can we advertise Saturday opening?",
+  "interpretation": "Distinguish building access from public opening.",
+  "audience": "library visitors",
+  "question": "Which Saturday hours are confirmed?",
+  "evidence": "The posted visitor schedule and the staff access notice.",
+  "framer": "facilitator",
+  "authority": "editor",
+  "authorization": "The library team delegated publication decisions to its editor."
+}
