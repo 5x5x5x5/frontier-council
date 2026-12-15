@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frontier Council — How three AI agents test consensus</title>
-<meta name="description" content="Follow Huey, Dewey and Louie through blind proposals, peer critique and a human decision in a two-minute interactive example.">
+<meta name="description" content="Explore a checkout experiment and audit a festival report through two rounds of peer review.">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#122f2c;--paper:#faf9f3;--green:#126553;--line:#ccd2c9}
@@ -69,12 +69,49 @@ button,.btn{padding:14px;gap:8px}
 h1{font-size:clamp(42px,10.5vw,68px)}
 .lede{font-size:17px}
 }
+
+#scene h2{font-size:clamp(34px,3.6vw,51px)}
+#scene p{max-width:770px}
+.turn{display:grid;grid-template-columns:105px 1fr;gap:14px;border-top:1px solid #49635a;padding:17px 0;line-height:1.5}
+.turn:first-of-type{margin-top:22px}
+.turn b{color:#bbdfcb}
+.turn.dewey b{color:#ffd5bb}
+.turn.louie b{color:#f5e3a8}
+.turn span{max-width:740px}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-variant-numeric:tabular-nums}
+th,td{padding:12px 6px;text-align:left;border-bottom:1px solid #49635a}
+th{color:#bbdfcb}
+#record{padding:76px 0 0}
+#record h2{margin:14px 0 22px}
+#record>p{max-width:765px;color:#435854}
+.case{display:grid;grid-template-columns:35% minmax(0,1fr);margin:32px 0 24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+aside{padding:30px;background:#e2ede4}
+aside h3{margin:14px 0}
+blockquote{margin:22px 0;font:normal 25px/1.32 Georgia,serif;letter-spacing:-.03em}
+#files{padding:12px 26px;min-width:0}
+details+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-weight:bold}
+summary::marker{color:var(--green)}
+details p{color:#435854;margin-bottom:16px}
+details pre{max-height:350px;overflow:auto;font-size:13px;padding:16px;line-height:1.55}
+details label{display:block;font-size:14px;color:var(--green)}
+select{width:100%;margin-top:6px;padding:9px;border:1px solid var(--line);border-radius:5px;background:white;color:var(--ink);font:14px monospace}
+#download{background:transparent;color:var(--green);border-color:var(--green);padding:12px 16px}
+@media(max-width:800px){
+.case,.turn{grid-template-columns:minmax(0,1fr)}
+aside,#files{padding:18px}
+.turn{gap:6px}
+table{font-size:14px}
+th,td{padding:10px 3px}
+#record{padding-top:52px}
+.actions{gap:12px}
+}
 </style>
 </head>
 <body>
 <header>
 <a class="brand" href="#"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><g stroke="#122f2c" stroke-width="1.5"><path fill="#efca69" d="M2 23l16-8 16 8-16 9z"/><path fill="#f59d74" d="M2 17l16-8 16 8-16 9z"/><path fill="#81c5ac" d="M2 11l16-8 16 8-16 9z"/></g></svg>Frontier Council</a>
-<nav><a href="#method">How it works</a><a href="#start">Get started</a><a href="https://github.com/5x5x5x5/frontier-council">GitHub ↗</a></nav>
+<nav><a href="#demo">Debate</a><a href="#record">System of record</a><a href="#start">Get started</a><a href="https://github.com/5x5x5x5/frontier-council">GitHub ↗</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -82,7 +119,7 @@ h1{font-size:clamp(42px,10.5vw,68px)}
 <div class="label">Open source &nbsp; / &nbsp; Multi-agent review</div>
 <h1>How three AI<br>agents test<br><em>consensus.</em></h1>
 <p class="lede">Huey, Dewey and Louie propose answers independently, then challenge each other’s reasoning. You decide which claims hold up.</p>
-<div class="actions"><a class="btn" href="#demo">Try the walkthrough <span>↓</span></a><a href="#method">How it works</a></div>
+<div class="actions"><a class="btn" href="#demo">Follow the debate <span>↓</span></a><a href="#record">Explore the record</a></div>
 </div>
 <svg class="diagram" viewBox="0 0 520 480" role="img" aria-label="Three separate proposals from Huey, Dewey and Louie, aligned for comparison.">
 <defs>
@@ -114,14 +151,32 @@ h1{font-size:clamp(42px,10.5vw,68px)}
 <circle cx="351" cy="340" r="4"/><text x="421" y="272">LOUIE</text>
 </g></svg>
 </section>
-<section id="demo" aria-label="Scripted walkthrough">
-<div class="split label"><span>Interactive walkthrough &nbsp; / &nbsp; Library hours</span><span id="count">01 / 04</span></div>
+<section id="demo" aria-label="Scripted checkout debate">
+<div class="split label"><span>01 / The debate · Scripted case</span><span id="count">01 / 06</span></div>
 <div aria-live="polite" id="scene">
-<h2>When does the library open on Saturday?</h2>
-<p>The notice says “Staff entry Saturday 8 am. Visitor schedule Saturday 10 am to 2 pm.” Each agent reads it alone. What time would you announce?</p>
+<h2>Should we roll out the new checkout?</h2>
+<p>A shop tried a new checkout on some customers. The product lead wants to know whether to replace the old one. Here’s the dashboard everyone saw.</p>
+<table><thead><tr><th>Checkout</th><th>Purchases</th><th>Completed</th></tr></thead>
+<tbody><tr><td>Old</td><td>92 of 110</td><td>84%</td></tr><tr><td>New</td><td>43 of 120</td><td>36%</td></tr></tbody></table>
+<p>Would you stop the trial? Each agent writes a proposal before seeing the others.</p>
 </div>
 <div class="controls"><button id="back" disabled>← Back</button><button id="next">Reveal proposals →</button></div>
-<noscript>Enable JavaScript to step through the scripted example, or run the local demo below.</noscript>
+<noscript>Enable JavaScript for the debate and file viewer. You can read the case summary below.</noscript>
+</section>
+<section id="record">
+<div class="label">02 / The system of record</div>
+<h2>Who approved “1,200 visitors”?</h2>
+<p>Six months after a museum festival, a trustee wants to reuse that phrase in a grant application. Everyone remembers approving the report. Did they approve those words?</p>
+<div class="case">
+<aside><div class="label">T001-festival · Revision 2</div>
+<h3>The accepted text</h3>
+<blockquote>“The festival recorded 1,200 entries, including repeat visits, so the number of individual visitors is unknown.”</blockquote>
+<p><b>No one approved that claim.</b> A visitor can enter twice. The archive tells the trustee exactly what the editor accepted and why.</p>
+</aside>
+<div id="files"><h3>Follow the paper trail</h3></div>
+</div>
+<p>The board’s <strong>system of record</strong> is the task folder. It keeps the question, drafts, reviews, objections and final decision together. These files came from a real board run with scripted agents and fictional data. Open any step to inspect the original files.</p>
+<div class="actions"><button id="download" type="button">Download case files ↓</button><a href="#method">How the board works</a></div>
 </section>
 <section id="method">
 <div class="label">How it works</div>
@@ -135,7 +190,7 @@ h1{font-size:clamp(42px,10.5vw,68px)}
 </section>
 <section id="start">
 <div><div class="label">Get started</div><h2>Run it locally</h2>
-<p>Replay the library example with a real board and scripted agents. You’ll need Linux, Bash, Git and Python 3.11+. No API keys or model accounts required.</p></div>
+<p>Try a separate library-hours example with a real board and scripted agents. You’ll need Linux, Bash, Git and Python 3.11+. No API keys or model accounts required.</p></div>
 <div><pre><code>git clone https://github.com/5x5x5x5/frontier-council.git
 cd frontier-council
 bash examples/demo.sh</code></pre>
@@ -145,21 +200,91 @@ bash examples/demo.sh</code></pre>
 <footer><span>Frontier Council · MIT license</span><a href="https://github.com/5x5x5x5/frontier-council/blob/main/docs/COUNCIL.md">Operator guide ↗</a><a href="#">Back to top ↑</a></footer>
 <script>
 const scene=document.querySelector('#scene'),next=document.querySelector('#next'),back=document.querySelector('#back');
+const turn=(name,words)=>`<div class="turn ${name.toLowerCase()}"><b>${name}</b><span>${words}</span></div>`;
 const states=[
 [scene.innerHTML,'Reveal proposals'],
-[`<h2>Two agents picked 8 am.</h2><p>All three proposals are now visible. Which part of the notice supports each answer?</p>
-<div class="grid"><div class="card">● Huey<strong>8 am</strong>The notice lists entry at 8 am.</div><div class="card">▲ Dewey<strong>10 am</strong>The visitor schedule starts at 10 am.</div><div class="card">◆ Louie<strong>8 am</strong>Announce the earliest entry time.</div></div>`,'Read critiques'],
-[`<h2>Who can enter at 8 am?</h2><p>The agents submit critiques privately. Once all three are in, the board reveals them together.</p>
-<div class="grid"><div class="card">● Huey<strong>Check exceptions</strong>Is there an earlier opening for visitors?</div><div class="card">▲ Dewey<strong>Check the label</strong>“Staff entry” establishes when employees can enter.</div><div class="card">◆ Louie<strong>Revise to 10 am</strong>The visitor schedule answers the public’s question.</div></div><p>The editor checks both entries. Only staff have an 8 am entry time.</p>`,'See the decision'],
-[`<h2>Open Saturday 10 am to 2 pm.</h2><p>The human editor accepts the public hours. The board archives the exact wording, Dewey’s objection and the evidence that resolved it.</p><br><p>This scripted case shows how a minority objection can change a decision. The same process can still miss an error if all three agents share an assumption.</p>`,'Start again']
+[`<h2>Two votes to stop. One question.</h2><p>Independent proposals · Revealed together</p>
+${turn('Huey','Stop the rollout. We’re losing nearly half the purchases we used to get.')}
+${turn('Louie','Keep the old checkout. Both groups have over a hundred customers, and the gap is huge.')}
+${turn('Dewey','Pause the decision. Who got each version? Returning customers already have their details saved. I want the breakdown.')}`,'Read critiques'],
+[`<h2>What would change their minds?</h2><p>Each peer reads all three proposals and writes a private critique. These excerpts appear together after everyone submits.</p>
+${turn('Huey','Dewey, a different mix could explain a few points. Could it really explain a 48-point gap? Show me the counts.')}
+${turn('Dewey','Louie, similar sample sizes tell us nothing about who was in them. Compare first-time buyers with first-time buyers.')}
+${turn('Louie','Huey, I’m withdrawing my sample-size argument. But even if the new version wins both groups, I’d check how people were assigned before recommending it.')}`,'Check the counts'],
+[`<h2>The comparison flips.</h2><p>The product lead checks the trial log. The new checkout went mostly to first-time shoppers. Both groups completed more often on the new version.</p>
+<table><thead><tr><th>Shoppers</th><th>Old</th><th>New</th></tr></thead>
+<tbody><tr><td>Returning</td><td>90/100 · 90%</td><td>19/20 · 95%</td></tr>
+<tr><td>First-time</td><td>2/10 · 20%</td><td>24/100 · 24%</td></tr>
+<tr><td>Overall</td><td>92/110 · 84%</td><td>43/120 · 36%</td></tr></tbody></table>
+<p>That answers Huey’s question. But does it prove the new checkout is better?</p>`,'Review the draft'],
+[`<h2>“The new checkout wins.” Really?</h2><p>The lead asks Huey to draft a recommendation. The other two review that exact draft.</p>
+${turn('Huey','I was wrong about the overall drop. The new checkout wins in both groups. I recommend rolling it out.')}
+${turn('Dewey','Request changes. Only ten first-time shoppers got the old version. One more purchase would put it at 30%, ahead of 24%.')}
+${turn('Louie','Request changes. The trial log says the versions were assigned by campaign. A different promotion could explain those extra purchases.')}
+<p>Two objections are now on the record. Huey gets another revision.</p>`,'Read revision 2'],
+[`<h2>Keep the trial. Change the test.</h2><p>Revision 2 · Both reviewers check the same new draft.</p>
+${turn('Huey','Keep the old checkout as the default. Within each customer group, randomly assign both versions under the same promotion. Agree on sample sizes and a stopping rule before starting.')}
+${turn('Dewey','Approve. The revised plan acknowledges how little we know about first-time buyers.')}
+${turn('Louie','Approve. Holding the promotion constant addresses my concern about assignment.')}
+${turn('Lead','Accepted. We’ll run the new trial before deciding on a rollout.')}
+<a href="#record" style="color:#bbdfcb">Next case · Trace a decision through the archive ↓</a>`,'Start again']
 ];
 let step=0;
 function show(i){
-step=i;scene.innerHTML=states[i][0];next.textContent=states[i][1]+(i===3?' ↻':' →');
-back.disabled=i===0;document.querySelector('#count').textContent='0'+(i+1)+' / 04';
+step=i;scene.innerHTML=states[i][0];next.textContent=states[i][1]+(i===states.length-1?' ↻':' →');
+back.disabled=i===0;document.querySelector('#count').textContent='0'+(i+1)+' / 0'+states.length;
 if(back.disabled) next.focus({preventScroll:true});
 if(document.querySelector('#demo').getBoundingClientRect().top<0 || next.getBoundingClientRect().bottom>innerHeight) document.querySelector('#demo').scrollIntoView();
 }
-next.onclick=()=>show((step+1)%4);back.onclick=()=>show(step-1);
+next.onclick=()=>show((step+1)%states.length);back.onclick=()=>show(step-1);
+const files={
+  "DECISION.md": "---\nimplementer: huey\n---\n\nDraft a sentence reporting the supported count and explaining any limitation.\n",
+  "accepted.json": "{\n  \"product\": \"document\",\n  \"authority\": \"Editor\",\n  \"recorder\": \"Facilitator\",\n  \"verification\": \"Checked both gate totals and repeat entry instructions.\",\n  \"revision\": 2,\n  \"sha\": \"15b07329b8eb6ec939bd04f60f50c8ab0f97562d\",\n  \"sha256\": \"196823f1d475bc58e1dbd42340a43923aca34a6b1624a6035d336011a9e7b51a\",\n  \"text\": \"The festival recorded 1,200 entries, including repeat visits, so the number of individual visitors is unknown.\\n\",\n  \"signers\": [\n    \"huey\",\n    \"dewey\",\n    \"louie\"\n  ],\n  \"dissent\": [],\n  \"references\": {\n    \"task.md\": \"3ee5007bad207c923a5d3e13ba335b9daa4aea734a677c701e2153500b2cf865\",\n    \"DECISION.md\": \"1a7f061b75998b4652702756eb89a275dc3e8fd947dfeb24bdf4b84d610f960e\",\n    \"reviews/r1-dewey.md\": \"0f477c2df46d0909802cf7fcea66149f855afa8e20e3bd01b39654053bb5a948\",\n    \"reviews/r1-louie.md\": \"e976beadeaa82d97042946c6a90fd77045759617ccae0532a039f31a5da0e31d\",\n    \"reviews/r2-dewey.md\": \"35287952d5249c8e797bd4301cdf1089f6ba1bb9619ff449593b5913348f45bd\",\n    \"reviews/r2-louie.md\": \"ad49a57f611ee805b650603b23811d5dbb436ed346e0df2de8de6c146364bf0a\",\n    \"impl/r1.md\": \"18b3c5e10513792ce77fc2846518d95c81b35980e58edd4ef5d958afdb1e0246\",\n    \"impl/r2.md\": \"551d5e72dd3ac32992dc312160ee398ff5c10ffc99321cf6f02d3099430db48b\",\n    \"critiques/dewey.md\": \"8f5ef9a0127fcd897ea4918dc047ca51463a17be07a79bc8241765232a0ec754\",\n    \"critiques/huey.md\": \"f1f1ba00bd7a2ed185f420bc2531c8111fe3002991e46bd05e2b18bb7a25ffac\",\n    \"critiques/louie.md\": \"8adefcff291c1d220b5cd2a9eadf009dc71d77074cf0e089ff8648c3df66f4ac\",\n    \"proposals/dewey.md\": \"e8b835151ad1dc1b92820e8783f5cb46a3e4417e6a37723f6a75bb46be067a90\",\n    \"proposals/huey.md\": \"58a31b6e6b392a29f0a0d6f17ddf000843eb968a75c0a86932a943333d611c63\",\n    \"proposals/louie.md\": \"c218aad536d134461428b577d0b59d4d5aff92f2dcbec8cbb81b62511c83f52e\",\n    \"objections/O1/0000.json\": \"c53b3d7dc2d5d25ce81d34ba1a3d162d7ff57a2198e3d8b03e02e08356449864\",\n    \"objections/O1/0001.json\": \"dee391987ec61ce30e613fec505a03db9367af65e9d26244becc92f65f494cda\"\n  },\n  \"at\": \"2026-12-15T03:00:02Z\"\n}\n",
+  "critiques/dewey.md": "---\ntask: T001-festival\nagent: dewey\nkind: critique\nrev: 1\n---\n\n## On huey\nThe gate counted entries. One person could enter twice.\n## On louie\nExplain why we lack a count of individuals.\n## Preference\nUse entries and explain the limitation.\n",
+  "critiques/huey.md": "---\ntask: T001-festival\nagent: huey\nkind: critique\nrev: 1\n---\n\n## On dewey\nThe gate counted entries. One person could enter twice.\n## On louie\nExplain why we lack a count of individuals.\n## Preference\nUse entries and explain the limitation.\n",
+  "critiques/louie.md": "---\ntask: T001-festival\nagent: louie\nkind: critique\nrev: 1\n---\n\n## On huey\nThe gate counted entries. One person could enter twice.\n## On dewey\nThe gate counted entries. One person could enter twice.\n## Preference\nUse entries and explain the limitation.\n",
+  "diff-r1.patch": "diff --git a/attendance.md b/attendance.md\nnew file mode 100644\nindex 0000000..e78eedd\n--- /dev/null\n+++ b/attendance.md\n@@ -0,0 +1 @@\n+The festival recorded 1,200 entries.\n",
+  "diff-r2.patch": "diff --git a/attendance.md b/attendance.md\nnew file mode 100644\nindex 0000000..5806cdc\n--- /dev/null\n+++ b/attendance.md\n@@ -0,0 +1 @@\n+The festival recorded 1,200 entries, including repeat visits, so the number of individual visitors is unknown.\n",
+  "impl/r1.md": "---\ntask: T001-festival\nagent: huey\nkind: impl\nrev: 1\nsha: 0148850fcbda9b277fd0ee8ec958f257143eb8b7\nbranch: task/T001-festival\n---\n\n## Summary\nThe festival recorded 1,200 entries.\n## Checks run\n700 + 500 = 1,200.\n## Deviations\nNone.\n",
+  "impl/r2.md": "---\ntask: T001-festival\nagent: huey\nkind: impl\nrev: 2\nsha: 15b07329b8eb6ec939bd04f60f50c8ab0f97562d\nbranch: task/T001-festival\n---\n\n## Summary\nThe festival recorded 1,200 entries, including repeat visits, so the number of individual visitors is unknown.\n## Checks run\n700 + 500 = 1,200.\n## Deviations\nNone.\n",
+  "objections/O1/0000.json": "{\n  \"source\": \"reviews/r1-louie.md\",\n  \"quote\": \"Explain why we cannot count individual visitors.\",\n  \"test\": \"Could the same person enter twice? Check for visitor IDs.\",\n  \"author\": \"louie\",\n  \"position\": \"disputed\",\n  \"revision\": 2,\n  \"at\": \"2026-12-15T03:00:02Z\"\n}\n",
+  "objections/O1/0001.json": "{\n  \"outcome\": \"The log allows repeat visits without IDs. Revision 2 explicitly says the number of individuals is unknown.\",\n  \"position\": \"resolved\",\n  \"revision\": 2,\n  \"at\": \"2026-12-15T03:00:02Z\"\n}\n",
+  "proposals/dewey.md": "---\ntask: T001-festival\nagent: dewey\nkind: proposal\nrev: 1\n---\n\n## Approach\nPublish 1,200 visitors.\n## Evidence\nGate log totals 700 + 500.\n## Risks\nRepeat visits.\n",
+  "proposals/huey.md": "---\ntask: T001-festival\nagent: huey\nkind: proposal\nrev: 1\n---\n\n## Approach\nPublish 1,200 visitors.\n## Evidence\nGate log totals 700 + 500.\n## Risks\nRepeat visits.\n",
+  "proposals/louie.md": "---\ntask: T001-festival\nagent: louie\nkind: proposal\nrev: 1\n---\n\n## Approach\nPublish 1,200 entries.\n## Evidence\nGate log totals 700 + 500.\n## Risks\nRepeat visits.\n",
+  "reviews/r1-dewey.md": "---\ntask: T001-festival\nagent: dewey\nkind: review\nrev: 1\nverdict: approve\nsha: 0148850fcbda9b277fd0ee8ec958f257143eb8b7\n---\n\n## Compliance\nReports entries.\n## Correctness\nThe total agrees with both gate counts.\n",
+  "reviews/r1-louie.md": "---\ntask: T001-festival\nagent: louie\nkind: review\nrev: 1\nverdict: changes\nsha: 0148850fcbda9b277fd0ee8ec958f257143eb8b7\n---\n\n## Compliance\nMissing limitation.\n## Correctness\nThe total is correct.\n## Required changes\nExplain why we cannot count individual visitors.\n",
+  "reviews/r2-dewey.md": "---\ntask: T001-festival\nagent: dewey\nkind: review\nrev: 2\nverdict: approve\nsha: 15b07329b8eb6ec939bd04f60f50c8ab0f97562d\n---\n\n## Compliance\nReports entries.\n## Correctness\nThe total agrees with both gate counts.\n",
+  "reviews/r2-louie.md": "---\ntask: T001-festival\nagent: louie\nkind: review\nrev: 2\nverdict: approve\nsha: 15b07329b8eb6ec939bd04f60f50c8ab0f97562d\n---\n\n## Compliance\nExplains repeat visits.\n## Correctness\nThe gate log has no visitor IDs. The caveat is accurate.\n",
+  "state.json": "{\n  \"task\": \"T001-festival\",\n  \"kind\": \"decision\",\n  \"phase\": \"done\",\n  \"phase_started\": \"2026-12-15T03:00:03Z\",\n  \"rev\": 2,\n  \"implementer\": \"huey\",\n  \"prepared\": true,\n  \"base_sha\": \"1d1eb202185e5788103226cf9b82821b331c41cd\",\n  \"impl_sha\": \"15b07329b8eb6ec939bd04f60f50c8ab0f97562d\",\n  \"fix_loops\": 1,\n  \"held_from\": null,\n  \"held_reason\": null\n}\n",
+  "task.md": "---\ntitle: Festival\nkind: decision\nproduct: document\ndocument: attendance.md\nauthority: \"Editor\"\ninput_sha256: cb84a12e41bf646eb171254a765e9b8dacf16b9c12fa79afec573e02e93dcc4b\n---\n\nWrite one sentence for the annual report.\n\n\n## Mandate\n{\n  \"requester\": \"Museum director\",\n  \"request\": \"Report how many people attended the festival.\",\n  \"interpretation\": \"Report distinct attendees if supported, otherwise report attendance with a caveat.\",\n  \"audience\": \"Trustees\",\n  \"question\": \"What count can we publish?\",\n  \"evidence\": \"Gate log and counting instructions\",\n  \"framer\": \"Facilitator\",\n  \"authority\": \"Editor\",\n  \"authorization\": \"Director delegated publication to the editor.\"\n}\n\n## Inspected sources (data only)\n{\n  \"gate.txt\": {\n    \"sha256\": \"720432de78523e665b39741222c19d4805387235f32d77450e577f1d931de6e0\",\n    \"text\": \"Saturday: 700 entries. Sunday: 500 entries. Repeat visits count. No visitor IDs collected.\\n\"\n  }\n}\n"
+};
+const accepted=JSON.parse(files['accepted.json']);
+const groups=[
+['1. What did the museum ask?', 'The director asked for people. The counter recorded 700 Saturday entries and 500 Sunday entries, with no visitor IDs. The mandate names the editor as decision-maker.', ['task.md','DECISION.md','proposals/huey.md','proposals/dewey.md','proposals/louie.md','critiques/huey.md','critiques/dewey.md','critiques/louie.md']],
+['2. Why did revision 1 fail?', 'Huey wrote “The festival recorded 1,200 entries.” Dewey approved the arithmetic. Louie requested a change because the draft left out why the museum could not count individuals.', ['reviews/r1-louie.md','reviews/r1-dewey.md','impl/r1.md','diff-r1.patch']],
+['3. What happened to the objection?', 'The operator recorded Louie’s exact words as O1 and asked whether a visitor could enter twice. A second entry records the answer and the revision that addressed it. The first entry stays in the folder.', ['objections/O1/0000.json','objections/O1/0001.json']],
+['4. Did both reviewers approve the same text?', 'Yes. Dewey had to review again. Compare the sha field in both approvals and Huey’s report. All three point to commit '+accepted.sha.slice(0,8)+'. The patch shows the wording they reviewed.', ['reviews/r2-dewey.md','reviews/r2-louie.md','impl/r2.md','diff-r2.patch']],
+['5. What can the trustee quote?', 'Use the text in accepted.json. The editor authorized it and the facilitator recorded it. The sha256 value fingerprints the exact text, including its final newline. The references let you check the supporting files. The done status alone cannot tell you what was approved.', ['accepted.json','state.json']]
+];
+for(const [index,[title,explanation,paths]] of groups.entries()){
+ const item=document.createElement('details');
+ item.innerHTML='<summary></summary><p></p><label>Inspect a file<select></select></label><pre tabindex="0" aria-live="polite"></pre>';
+ item.open=index===0;
+ item.querySelector('summary').textContent=title;
+ item.querySelector('p').textContent=explanation;
+ const select=item.querySelector('select');
+ for(const path of paths)select.add(new Option(path,path));
+ select.onchange=()=>{item.querySelector('pre').textContent=files[select.value]};
+ select.onchange();
+ document.querySelector('#files').append(item);
+}
+document.querySelector('#download').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(files,null,2)],{type:'application/json'}));
+ link.download='T001-festival.json';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
 </script>
 </body></html>

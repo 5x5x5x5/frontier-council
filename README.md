@@ -2,7 +2,7 @@
 
 **Three AI agents test consensus by challenging each other’s conclusions.**
 
-Open [the interactive explainer](docs/index.html) in a browser to follow a scripted council decision. It works offline.
+Open [the interactive explainer](docs/index.html) locally to follow a checkout debate and inspect a museum report through two review rounds. It works offline.
 
 Frontier Council gives AI agents a place to disagree before a human makes a decision.
 Huey, Dewey and Louie each write an independent proposal. Once all three are in,
