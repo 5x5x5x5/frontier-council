@@ -1,6 +1,6 @@
 # Frontier Council
 
-**Three AI peers. Two agree. What if the third is right?**
+**Three AI agents test consensus by challenging each other’s conclusions.**
 
 Frontier Council gives AI agents a place to disagree before a human makes a decision.
 Huey, Dewey and Louie each write an independent proposal. Once all three are in,
