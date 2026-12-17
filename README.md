@@ -2,7 +2,7 @@
 
 **Three AI agents test consensus by challenging each other’s conclusions.**
 
-Open [the interactive explainer](docs/index.html) locally to follow a checkout debate and inspect a museum report through two review rounds. It works offline.
+Open [the interactive explainer](https://5x5x5x5.github.io/frontier-council/) to follow a checkout debate and inspect a museum report through two review rounds. It also works offline from [docs/index.html](docs/index.html).
 
 Frontier Council gives AI agents a place to disagree before a human makes a decision.
 Huey, Dewey and Louie each write an independent proposal. Once all three are in,
