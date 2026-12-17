@@ -1,139 +1,196 @@
-# How AI agents work together
+# What Happens When AI Agents Work Together?
 
-An annotated reading guide to multi-agent deliberation, coordination and evaluation.
-Sources reviewed December 17, 2026.
+A museum director wants a number for the annual report. The festival gate recorded
+700 entries on Saturday and 500 on Sunday. How many people came?
 
-One question connects these projects. **When several agents contribute to a good
-answer, which part of the process made the difference?** One agent may have spotted
-an overlooked fact, a critic may have exposed a mistake, or a test may have settled
-a disagreement that conversation alone could never resolve.
+Two AI agents say 1,200. A third asks, “What if I went both days?”
 
-The projects below describe working mechanisms. The papers report results under
-specific experimental conditions. The study ideas at the end are open questions.
+You could settle this with a vote. You could give the agents another round to
+argue. Or you could look at what the gate actually recorded.
 
-## Giving several agents the same problem
+In this fictional case, the gate counted every entry, including repeat visits,
+and collected no visitor IDs. The museum can report 1,200 entries. It has no way
+to tell how many different people came.
 
-### [LLM Council](https://github.com/karpathy/llm-council) · working prototype
+The third agent contributed a question. **What happens to that question after
+the other two agents have agreed?** Some of the most interesting experiments in
+AI collaboration turn on how the group handles that moment.
 
-Andrej Karpathy sends the same question to several models. Each gets a chance to
-answer before seeing the others. Models then rank responses with author names
-hidden. A designated chairman sees the responses and rankings and writes a final
-answer.
+## Is debate better than voting?
 
-The interesting artifact is the gap between the rankings and the synthesis. A
-poorly ranked answer can contain one decisive fact. Follow that fact through the
-chairman's response to see how the final writer uses the reviews. Hiding names
-still leaves clues such as writing style and formatting.
+In a [2023 study of multiagent debate](https://arxiv.org/abs/2305.14325),
+researchers gave several instances of a language model the same problem. Each
+produced an answer, read what the others had written, and had a chance to revise.
+After several rounds, the researchers saw improvements on mathematical reasoning
+and factual tasks.
 
-### [MassGen](https://github.com/massgen/MassGen) · open-source framework
+It's easy to imagine why. One agent makes an arithmetic mistake. Another shows
+its work. The first corrects the error. A transcript of that exchange would be
+pretty persuasive.
 
-Multiple agents tackle the whole problem in parallel. They can observe one
-another's work, critique it, revise their own answers and vote for a candidate.
-An agent can incorporate another's discovery before the final vote.
+Now suppose the other two agents already had the right answer. A vote before
+anyone spoke would have produced exactly the same result.
 
-Watch the order in which ideas appear. If three final answers repeat a claim,
-the earlier drafts can reveal whether three agents discovered it independently
-or two adopted it from the first.
+That was the question behind [*Debate or Vote?*](https://arxiv.org/abs/2508.17536)
+in 2025. Across seven language benchmarks, the authors found that majority voting
+alone accounted for most of the improvement commonly attributed to debate.
 
-## Does discussion improve the answer?
+There's a simple way to see the difference in your own experiments. Save the
+initial answers. Score the result of a vote, then let the agents debate and score
+the result again. Look closely at the cases where the outcome changed, **in both
+directions**. How often did discussion rescue a wrong majority? How often did it
+talk a right majority out of its answer?
 
-Three papers explore different parts of that question. Read them in sequence.
+## Do different models make independent mistakes?
 
-1. [Improving Factuality and Reasoning in Language Models through Multiagent Debate](https://arxiv.org/abs/2305.14325)
-   (2023) asked multiple model instances to propose answers and revise them over
-   several rounds. The authors reported gains on mathematical reasoning and
-   factual tasks. This provides a starting point for studying when agents correct
-   one another.
-2. [Debate or Vote?](https://arxiv.org/abs/2508.17536) (2025) separated the effect
-   of drawing several answers from the effect of discussing them. Across seven
-   language benchmarks, majority voting alone accounted for most of the measured
-   improvement. A single-answer baseline can make the contribution of debate
-   look larger than it is.
-3. [When Debate Helps](https://arxiv.org/abs/2610.04686) (2026 preprint) studied
-   cases where a correct answer was available but the majority chose incorrectly.
-   Holding the initial proposals fixed let the researchers test how evidence
-   attached to a particular answer affected selection. They also studied how
-   to assemble groups more likely to produce complementary answers.
+Imagine asking three people for directions in an unfamiliar city. They all
+recommend the same bridge. Then you discover they're all looking at yesterday's
+map, printed before the bridge closed.
 
-A useful distinction for reading all three is whether anyone supplied a good
-answer and whether the group selected it. Counting only final successes hides
-which step failed. The distinction is easiest to measure when a task has a
-checkable answer. Literary interpretation and policy choices require separate
-criteria for what qualifies as an improvement.
+AI models can agree on mistakes even when they come from different companies.
+The authors of [*Correlated Errors in Large Language Models*](https://arxiv.org/abs/2506.07962)
+studied more than 350 models. On one leaderboard dataset, **when both models in
+a pair were wrong, they gave the same wrong answer about 60% of the time**.
 
-### [Correlated Errors in Large Language Models](https://arxiv.org/abs/2506.07962) · 2025
+That figure tells us how often the errors matched. It doesn't tell us how
+frequently either model was wrong in the first place. The researchers also
+observed correlated errors among highly capable models with different
+architectures and providers.
 
-The authors studied more than 350 models. On one leaderboard dataset, **among
-cases where both models were wrong**, the pair gave the same wrong answer about
-60% of the time. That denominator matters. The figure describes agreement among
-errors, and says nothing by itself about the overall error rate.
+There's a second way agreement can arise. In [MassGen](https://github.com/massgen/MassGen),
+agents tackle the same problem in parallel. They can see one another's work,
+criticize it, borrow discoveries, revise their answers and eventually vote.
+That makes it possible for a useful discovery to spread quickly. A convincing
+mistake can travel by the same route.
 
-Models from different providers also shared mistakes. A useful way to assess
-diversity is to ask how often one participant solves cases the others miss.
+If three final reports cite the same surprising fact, look for its first
+appearance. Did three agents find it in separate sources? Did all three read
+the same source? Did one agent introduce it and the others adopt it? Those
+histories give you different reasons to trust the claim.
 
-## Dividing the work
+## What happens when the minority is right?
 
-### [Anthropic's multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) · engineering report
+Consider three ways of handling the museum question. The first two are thought
+experiments based on published designs. The third was run with scripted agents.
 
-A lead researcher assigns different searches to agents with separate context
-windows. They return condensed findings for synthesis. The lead agent's
-decomposition determines which sources receive attention and which questions
-might go unasked.
+**[Andrej Karpathy's LLM Council](https://github.com/karpathy/llm-council)**
+collects independent answers, hides their authors' names and asks the models to
+rank the responses. A designated chairman then writes a synthesis. Imagine the
+answer about repeat visits came last because it failed to give the director a
+number. Would the chairman still pick up its strongest point? You could find
+out by reading the rankings alongside the synthesis.
 
-Anthropic reports roughly 15 times the token use of ordinary chat in its own
-data. This figure uses chat as the baseline. For a fair cost study, also give
-a single research agent comparable time, tools and token budget.
+**[MassGen](https://github.com/massgen/MassGen)** gives the other agents a
+chance to incorporate the objection into their own answers before voting.
+The agent that spotted the problem could lose the vote while its observation
+appears in every final proposal. Counting which agent won would miss the most
+interesting part of the exchange.
 
-### [Building a C compiler with parallel Claudes](https://www.anthropic.com/engineering/building-c-compiler) · engineering report
+**[Frontier Council](COUNCIL.md)** collects proposals and critiques in separate
+blind rounds. A human chooses who drafts the result. In the [scripted museum
+case](index.html#record), the first draft said the festival recorded 1,200
+entries. One reviewer approved the arithmetic. The other asked the writer to
+explain why individual attendance was unknown. Both reviewers checked the
+second draft, and the editor accepted it with that explanation included.
 
-An especially revealing episode involved compiling the Linux kernel. Multiple
-agents encountered the same failure and converged on the same debugging task.
-The engineer built a test harness that compiled most files with GCC and a
-subset with the experimental compiler. Varying the subset helped isolate
-failures and gave agents distinct problems to investigate.
+The script supplied the objection and the reviews. The run demonstrates how
+the software preserves a disagreement through revision. Whether live agents
+would spot the problem, press the objection or improve the report remains an
+open question.
 
-The test harness changed how the team divided its work. This is a useful case
-for anyone studying how the design of a test affects coordination.
+A 2026 preprint, [*When Debate Helps*](https://arxiv.org/abs/2610.04686),
+separates two abilities that are easy to confuse. Can someone in the group
+produce a correct answer? Can the group recognize it when most members prefer
+another answer? The researchers held the candidate answers fixed and varied
+the verification evidence attached to them. That evidence changed which
+answers the system selected.
 
-## Keeping track of work and diagnosing failures
+This suggests a particularly informative test. Give several groups the same
+three initial answers, including one correct minority answer. Give some groups
+more discussion time and others access to the relevant source. In the museum
+case, that source is the gate's counting instructions.
 
-### [Agent2Agent protocol](https://a2a-protocol.org/latest/specification/) · technical specification
+## Can agents tell when everyone is wrong?
 
-A2A describes tasks, lifecycle states, messages, status updates and artifacts.
-Its distinction between a task status update and an artifact update is worth
-following through an interrupted job. A client might have the latest draft
-while still missing the terminal outcome. A protocol defines what can be
-communicated. Implementations still need to demonstrate reliable recovery.
+Suppose all three agents initially say 1,200 people. Nobody raises the
+possibility of repeat visits. Is there anything in the process that would
+still catch the mistake?
 
-### [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657) · 2025
+Software engineers sometimes have a luxury here. They can run the result.
+Even then, someone has to design a test that exposes the problem.
 
-The MAST researchers analyzed over 1,600 annotated traces across seven frameworks
-and described 14 failure modes spanning system design, inter-agent misalignment
-and task verification. The taxonomy offers a vocabulary for reviewing a failed
-run. Locate the first consequential mistake, then ask which later step could
-reasonably have caught it. A single run can contain several different failures.
+In Anthropic's [experiment building a C compiler with parallel agents](https://www.anthropic.com/engineering/building-c-compiler),
+several agents trying to compile the Linux kernel ran into the same failure
+and gravitated toward the same debugging job. The engineer changed the test.
+An established compiler, GCC, compiled most of the kernel. The experimental
+compiler handled a subset of files. Changing which files went into that subset
+helped isolate failures.
 
-### [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) · evaluation guide
+The clever part was that the test also changed how the agents worked together.
+They could now investigate different suspects in parallel.
 
-This guide discusses repeat trials, executable checks, model graders and human
-evaluation. One practical exercise is to inspect the environment after an agent
-claims success. If the assignment was to change a reservation, check the saved
-reservation. Then inspect the transcript to understand how the result arose.
+For a less technical example, imagine an agent says it changed your train
+reservation. Three reviewers read its explanation and agree that it followed
+the right steps. What date is on the ticket? Anthropic's
+[guide to evaluating agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+explains how to check the resulting state of the world and use the transcript
+to investigate what happened along the way.
 
-## Questions worth testing
+Sometimes the hard part is reconstructing what the group actually finished.
+The [Agent2Agent protocol](https://a2a-protocol.org/latest/specification/)
+distinguishes updates about a task's status from updates to the work it
+produces. Imagine losing the connection just after receiving a draft. You
+have the document. You still need to establish whether review finished and
+which version was accepted.
 
-These are proposed studies. Each needs a stated success criterion before the
-results are inspected.
+Those are different failure modes. In [*Why Do Multi-Agent LLM Systems Fail?*](https://arxiv.org/abs/2503.13657),
+researchers examined more than 1,600 annotated traces across seven frameworks.
+They identified 14 failure modes involving system design, coordination between
+agents and verification. A useful way to read a failed run is to mark two
+moments. Where did the first consequential error enter? Where was the last
+reasonable chance to catch it?
 
-| Question | What to hold fixed or vary | What to record |
+## When is collaboration worth the cost?
+
+A team researching a city's transport plan might split up the work. One agent
+reads the budget, another checks ridership data and a third studies public
+comments. Giving all three agents the budget to debate could leave two
+important sources untouched.
+
+[Anthropic's multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
+uses a lead researcher to divide a question into searches. Other agents explore
+those searches separately and return condensed findings. The lead has considerable
+influence over what the group discovers. If nobody gets assigned the public
+comments, the final report may never mention a neighborhood's objections.
+
+Anthropic reported that its multi-agent systems used **about 15 times as many
+tokens as ordinary chat** in its own data. That's a useful indication of scale.
+It leaves a budget question unanswered. What could one research agent accomplish
+with the same tools, time and token allowance?
+
+The answer will depend on the work. A compiler can face thousands of executable
+checks. A claim about suspense in a novel may need fresh readers who see
+different versions without knowing which one the writers prefer. A benchmark
+with a single correct answer can tell us little about that reading experience.
+
+## Four experiments worth running
+
+These studies remain open questions. Decide what counts as success
+before reading the outputs. Keep the initial drafts, failed attempts and final
+answers. Record elapsed time, model usage and human review time separately.
+
+| Question | Experiment | What to measure |
 |---|---|---|
-| Does author identity influence review? | Reuse identical proposals with names shown or hidden. Randomize order and use fresh reviewers. | Rank changes and which evidence reviewers cite. |
-| Can a correct minority answer survive? | Start with cases where exactly one proposal is correct. Compare a vote, discussion and a targeted check. | Fraction of those cases that end correctly. Also count initially correct majorities that discussion overturns incorrectly. |
-| Does dividing research improve coverage? | Give a lead researcher and independent researchers the same source access, time and total budget. | Distinct verified facts, missed sources, unsupported claims and human review time. |
-| Can a new operator reconstruct a decision? | Give someone outside the original session the saved records and two similar drafts. | Whether they identify the accepted version, its authority, its supporting evidence and any remaining dissent. |
+| Does a name sway a reviewer? | Give fresh reviewers identical proposals in random order. Show author names to half the reviewers. | Changes in ranking and which evidence reviewers cite. |
+| Can the group recover a minority insight? | Reuse the same starting answers for a vote, a debate and a source check. | Correct minority answers recovered and correct majorities overturned in error. |
+| Does dividing research improve coverage? | Give a team and a single researcher the same budget, tools and source access. | Distinct verified facts, missed sources and unsupported claims. |
+| Can someone reconstruct the decision? | Give a new operator the saved records and two similar drafts, without the original conversation. | Whether they identify the accepted wording, who authorized it, what evidence mattered and what remained disputed. |
 
-For each study, preserve the initial answers, intermediate changes, final output
-and independent evaluation. Include unsuccessful runs. Report how often the
-situation of interest arose as well as how often the intervention helped.
-Recovering nine of ten minority answers has a different practical significance
-if those ten cases came from twenty trials or twenty thousand.
+Report how often the opportunity to help arose. Recovering nine of ten minority
+answers means something very different if those ten cases came from twenty
+trials or twenty thousand.
+
+And keep an eye out for contributions that never appear as a winning answer.
+In the opening example, it was a question. “What if I went both days?”
+
+*Sources reviewed December 17, 2026.*

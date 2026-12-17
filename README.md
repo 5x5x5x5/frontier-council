@@ -13,7 +13,7 @@ An objection can follow a draft through several revisions. The human can ask for
 test, accept a result with recorded dissent, or stop the work. The task folder
 preserves the evidence, reviews and exact accepted text.
 
-Explore the [prior art reading guide](docs/PRIOR_ART.md) for other approaches to AI collaboration, research findings and open questions.
+Read [What Happens When AI Agents Work Together?](docs/PRIOR_ART.md) for a look at debate, voting, shared mistakes and the cost of collaboration.
 
 ## Try the two-minute demo
 
