@@ -13,6 +13,8 @@ An objection can follow a draft through several revisions. The human can ask for
 test, accept a result with recorded dissent, or stop the work. The task folder
 preserves the evidence, reviews and exact accepted text.
 
+Explore the [prior art reading guide](docs/PRIOR_ART.md) for other approaches to AI collaboration, research findings and open questions.
+
 ## Try the two-minute demo
 
 With Bash, Git and Python 3.11+ on Linux, run this from the project root.
